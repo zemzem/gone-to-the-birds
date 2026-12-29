@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="2_debug_ui"]
@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud_task.tscn" id="12_task"]
 [ext_resource type="PackedScene" path="res://scenes/ui/board_panel.tscn" id="13_board"]
 [ext_resource type="PackedScene" path="res://scenes/ui/journal_panel.tscn" id="14_journal"]
+[ext_resource type="PackedScene" path="res://scenes/ui/shop_panel.tscn" id="15_shop"]
+[ext_resource type="PackedScene" path="res://scenes/ui/pause_menu.tscn" id="16_pause"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -42,6 +44,10 @@ layer = 10
 [node name="BoardPanel" parent="UI" instance=ExtResource("13_board")]
 
 [node name="JournalPanel" parent="UI" instance=ExtResource("14_journal")]
+
+[node name="ShopPanel" parent="UI" instance=ExtResource("15_shop")]
+
+[node name="PauseMenu" parent="UI" instance=ExtResource("16_pause")]
 
 [node name="MorningSummary" parent="UI" instance=ExtResource("8_summary")]
 
