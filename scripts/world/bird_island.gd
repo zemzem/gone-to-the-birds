@@ -3,6 +3,7 @@ extends Node2D
 ## Generates the deterministic WorldGrid, paints Ground/Overlay/CliffsOrWalls TileMapLayers,
 ## rebuilds TileSet on seasonal palette swaps, and verifies 20 seeds in debug mode.
 
+const PlayerScene = preload("res://scenes/player.tscn")
 const PREVIEW_PAN_SPEED: float = 220.0
 
 @onready var ground_layer: TileMapLayer = $Ground
@@ -15,6 +16,7 @@ const PREVIEW_PAN_SPEED: float = 220.0
 @onready var preview_camera: Camera2D = $PreviewCamera
 
 var grid: WorldGrid = null
+var player: Player = null
 var _tile_coords: Dictionary = {}
 var _cam_pos: Vector2 = Vector2.ZERO
 
@@ -23,9 +25,22 @@ func _ready() -> void:
 	Game.set_area_id("bird_island")
 	EventBus.season_changed.connect(_on_season_changed)
 	build_island(Game.world_seed)
-	_setup_preview_camera()
+	spawn_player(Config.ISLAND_ARRIVAL_SPAWN, "up")
 	if Config.DEBUG:
 		_run_p1_seed_verification()
+
+
+func spawn_player(tile: Vector2i, facing_dir: String = "up") -> Player:
+	if player != null and is_instance_valid(player):
+		player.queue_free()
+	player = PlayerScene.instantiate() as Player
+	entities_root.add_child(player)
+	player.global_position = GridUtil.tile_to_world_center(tile)
+	player.set_facing(facing_dir)
+	player.set_camera_limits(get_area_pixel_bounds())
+	if preview_camera != null:
+		preview_camera.enabled = false
+	return player
 
 
 func _process(delta: float) -> void:
