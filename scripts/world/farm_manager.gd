@@ -63,6 +63,7 @@ func till(tile: Vector2i) -> bool:
 	var is_raining: bool = GameClock.current_weather == "rain"
 	soil_state[k] = {"watered": is_raining, "dry_days": 0}
 	_paint_soil_tile(tile)
+	GameFeelFx.spawn_tile_flash(entities_root, tile, Color(0.95, 0.88, 0.72, 0.55))
 	_spawn_particles(tile, Config.PALETTE_ISLAND_BASE["soil_dry"] as Color)
 	AudioManager.play("till")
 	EventBus.soil_tilled.emit(tile)
@@ -82,6 +83,7 @@ func water(tile: Vector2i) -> bool:
 	st["dry_days"] = 0
 	soil_state[k] = st
 	_paint_soil_tile(tile)
+	GameFeelFx.spawn_tile_flash(entities_root, tile, Color(0.55, 0.82, 1.0, 0.55))
 	_spawn_particles(tile, Config.PALETTE_ISLAND_BASE["shallow"] as Color)
 	AudioManager.play("water")
 	EventBus.crop_watered.emit(tile)

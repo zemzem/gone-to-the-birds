@@ -139,13 +139,17 @@ static func _use_axe(area: Node, tile: Vector2i) -> bool:
 	var tree: TreeEntity = _find_tree_at(area, tile)
 	if tree == null or tree.is_removed:
 		return false
+	var root: Node = area.get("entities_root") as Node
 	if tree.is_fruit:
 		tree.trigger_wobble()
 		AudioManager.play("rock_hit")
+		GameFeelFx.spawn_tile_flash(root, tile, Color(1.0, 0.85, 0.6, 0.55))
 		Inventory.emit_toast("Fruit trees are too precious to chop!", "")
 		return false
 	AudioManager.play("chop")
 	tree.trigger_wobble()
+	GameFeelFx.spawn_tile_flash(root, tile)
+	GameFeelFx.spawn_hit_burst(root, tree.global_position + Vector2(0.0, -8.0), Config.PALETTE_ISLAND_BASE["wood"] as Color, 5)
 	if tree.is_stump:
 		tree.is_removed = true
 		tree.regrow_days = Config.TREE_REGROW_DAYS
@@ -172,7 +176,10 @@ static func _use_pickaxe(area: Node, tile: Vector2i) -> bool:
 	var rock: RockEntity = _find_rock_at(area, tile)
 	if rock == null or rock.is_broken:
 		return false
+	var root: Node = area.get("entities_root") as Node
 	AudioManager.play("rock_hit")
+	GameFeelFx.spawn_tile_flash(root, tile)
+	GameFeelFx.spawn_hit_burst(root, rock.global_position + Vector2(0.0, -6.0), Config.PALETTE_ISLAND_BASE["cliff_face"] as Color, 6)
 	rock.hp -= 1
 	if rock.hp <= 0:
 		rock.set_broken(true)
