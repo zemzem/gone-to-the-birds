@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/task_def.gd" id="1_tdef"]
+
+[resource]
+script = ExtResource("1_tdef")
+id = "tut_10_fish"
+title = "Catch a fish"
+description = "Face the sea or terrace pond and cast your Fishing Rod."
+source = "tutorial"
+event = "fish_caught"
+target_id = ""
+required = 1
+reward_coins = 40
+order_index = 10

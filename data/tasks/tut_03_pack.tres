@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/task_def.gd" id="1_tdef"]
+
+[resource]
+script = ExtResource("1_tdef")
+id = "tut_03_pack"
+title = "Open Uncle's Welcome Pack"
+description = "Find the wrapped pack beside Uncle's Nest door."
+source = "tutorial"
+event = "item_gained"
+target_id = "hoe"
+required = 1
+reward_coins = 0
+order_index = 3

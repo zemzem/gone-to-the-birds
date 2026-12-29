@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=15 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="2_debug_ui"]
@@ -11,6 +11,9 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud_energy.tscn" id="9_energy"]
 [ext_resource type="PackedScene" path="res://scenes/ui/chest_panel.tscn" id="10_chest"]
 [ext_resource type="PackedScene" path="res://scenes/ui/crate_panel.tscn" id="11_crate"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud_task.tscn" id="12_task"]
+[ext_resource type="PackedScene" path="res://scenes/ui/board_panel.tscn" id="13_board"]
+[ext_resource type="PackedScene" path="res://scenes/ui/journal_panel.tscn" id="14_journal"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -19,6 +22,8 @@ script = ExtResource("1_main")
 
 [node name="UI" type="CanvasLayer" parent="."]
 layer = 10
+
+[node name="HudTask" parent="UI" instance=ExtResource("12_task")]
 
 [node name="HudClock" parent="UI" instance=ExtResource("7_clock")]
 
@@ -33,6 +38,10 @@ layer = 10
 [node name="ChestPanel" parent="UI" instance=ExtResource("10_chest")]
 
 [node name="CratePanel" parent="UI" instance=ExtResource("11_crate")]
+
+[node name="BoardPanel" parent="UI" instance=ExtResource("13_board")]
+
+[node name="JournalPanel" parent="UI" instance=ExtResource("14_journal")]
 
 [node name="MorningSummary" parent="UI" instance=ExtResource("8_summary")]
 

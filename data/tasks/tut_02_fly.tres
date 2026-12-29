@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/task_def.gd" id="1_tdef"]
+
+[resource]
+script = ExtResource("1_tdef")
+id = "tut_02_fly"
+title = "Fly from the dock to Bird Island"
+description = "Walk south to the waterfront dock and take flight."
+source = "tutorial"
+event = "intro_completed"
+target_id = ""
+required = 1
+reward_coins = 0
+order_index = 2

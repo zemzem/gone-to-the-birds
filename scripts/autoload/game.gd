@@ -56,6 +56,7 @@ func start_new_game(seed_val: int) -> void:
 	GameClock.reset_for_new_game()
 	Inventory.reset_all()
 	SaveManager.reset_state()
+	TaskManager.reset_for_new_game()
 	request_area_transition("res://scenes/city_apartment.tscn", "city_apartment", Vector2i(4, 5), "down")
 
 
@@ -67,6 +68,7 @@ func rest_in_nest_bed(player: Player) -> void:
 				if player != null and is_instance_valid(player):
 					player.set_energy(Config.MAX_ENERGY)
 				SaveManager.saved_player_energy = Config.MAX_ENERGY
+				EventBus.rested.emit()
 				SaveManager.save_game()
 				Inventory.emit_toast("Rested & Saved! Energy restored to 100%.", "")
 				AudioManager.play("task_done")

@@ -181,7 +181,11 @@ func _populate_landmarks() -> void:
 	)
 	mail_node.add_child(mail_area)
 
-	_spawn_oblique("notice_board", Config.ISLAND_NOTICE_BOARD_TILE, "", true, false)
+	var board_node: Node2D = _spawn_oblique("notice_board", Config.ISLAND_NOTICE_BOARD_TILE, "", true, false)
+	var board_area: Area2D = SimpleInteractableScript.new()
+	board_area.position = Vector2(0.0, -4.0)
+	board_area.call("setup", "Read", func(_p: Node) -> void: Game.open_modal_requested.emit("board"), Vector2(20.0, 18.0), 0)
+	board_node.add_child(board_area)
 	_spawn_oblique("market_stall", Config.ISLAND_MARKET_STALL_RECT.position, "", true, false)
 	_spawn_oblique("birdbath", Config.ISLAND_BIRDBATH_TILE, "", true, false)
 

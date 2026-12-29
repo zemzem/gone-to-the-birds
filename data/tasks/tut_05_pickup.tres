@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/task_def.gd" id="1_tdef"]
+
+[resource]
+script = ExtResource("1_tdef")
+id = "tut_05_pickup"
+title = "Pick up 3 items"
+description = "Collect fallen fruit, sticks, forage, or shells."
+source = "tutorial"
+event = "item_gained"
+target_id = ""
+required = 3
+reward_coins = 25
+order_index = 5

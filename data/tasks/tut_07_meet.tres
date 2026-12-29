@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/task_def.gd" id="1_tdef"]
+
+[resource]
+script = ExtResource("1_tdef")
+id = "tut_07_meet"
+title = "Meet Pippa, Bram, and Lumi"
+description = "Chat with your 3 Bird Island neighbors."
+source = "tutorial"
+event = "npc_talked"
+target_id = "villager"
+required = 3
+reward_coins = 50
+order_index = 7
