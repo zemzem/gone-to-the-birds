@@ -4,6 +4,7 @@ extends Node2D
 ## rebuilds TileSet on seasonal palette swaps, and verifies 20 seeds in debug mode.
 
 const PlayerScene = preload("res://scenes/player.tscn")
+const SimpleInteractableScript = preload("res://scripts/entities/simple_interactable.gd")
 const PREVIEW_PAN_SPEED: float = 220.0
 
 @onready var ground_layer: TileMapLayer = $Ground
@@ -25,9 +26,34 @@ func _ready() -> void:
 	Game.set_area_id("bird_island")
 	EventBus.season_changed.connect(_on_season_changed)
 	build_island(Game.world_seed)
-	spawn_player(Config.ISLAND_ARRIVAL_SPAWN, "up")
+	var spawn_tile: Vector2i = Game.pending_spawn_tile
+	if spawn_tile == Vector2i(-1, -1):
+		spawn_tile = Config.ISLAND_ARRIVAL_SPAWN
+	var spawn_face: String = Game.pending_spawn_facing if not Game.pending_spawn_facing.is_empty() else "up"
+	Game.clear_pending_spawn()
+	spawn_player(spawn_tile, spawn_face)
+	_build_dock_tip_interactable()
 	if Config.DEBUG:
 		_run_p1_seed_verification()
+
+
+func _build_dock_tip_interactable() -> void:
+	var tip: Area2D = SimpleInteractableScript.new()
+	tip.global_position = GridUtil.tile_to_world_center(Vector2i(41, 57)) + Vector2(0.0, 4.0)
+	tip.call(
+		"setup",
+		"Look",
+		func(_p: Node) -> void:
+			Game.show_dialogue(
+				"Arrival Dock",
+				["The city lies far across the sea. (Return flights coming soon.)"],
+				[],
+				player
+			),
+		Vector2(48.0, 14.0),
+		0
+	)
+	entities_root.add_child(tip)
 
 
 func spawn_player(tile: Vector2i, facing_dir: String = "up") -> Player:

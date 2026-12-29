@@ -34,6 +34,9 @@ var _state_timer: float = 0.0
 var _step_timer: float = 0.0
 var _last_variant: String = ""
 var _area_bounds: Rect2i = Rect2i()
+var _current_interactable: Node2D = null
+var _prompt_panel: PanelContainer = null
+var _prompt_label: Label = null
 
 
 func _ready() -> void:
@@ -55,7 +58,17 @@ func _ready() -> void:
 
 	camera.position_smoothing_enabled = false
 	camera.enabled = true
+	_create_prompt_bubble()
 	_refresh_sprite()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if state != State.IDLE and state != State.WALK:
+		return
+	if event.is_action_pressed("interact") and _current_interactable != null and is_instance_valid(_current_interactable):
+		if _current_interactable.has_method("interact"):
+			_current_interactable.call("interact", self)
+			get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:
@@ -69,18 +82,21 @@ func _physics_process(delta: float) -> void:
 		if _state_timer <= 0.0:
 			state = State.IDLE
 			_anim_frame = 0
+		_hide_prompt()
 		_refresh_sprite()
 		_update_camera_snap()
 		return
 
 	if state in [State.FISHING, State.IN_DIALOGUE, State.IN_MENU, State.IN_CUTSCENE]:
 		velocity = Vector2.ZERO
+		_hide_prompt()
 		_step_idle_anim(delta)
 		_refresh_sprite()
 		_update_camera_snap()
 		return
 
 	_process_movement(delta)
+	_update_interactable_probe()
 	_refresh_sprite()
 	_update_camera_snap()
 
@@ -259,6 +275,33 @@ func spend_energy(cost: int) -> bool:
 		return false
 	set_energy(energy - cost)
 	return true
+
+
+func _create_prompt_bubble() -> void:
+	_prompt_panel = InteractProbe.create_prompt_bubble()
+	_prompt_label = _prompt_panel.get_node("PromptLabel") as Label
+	add_child(_prompt_panel)
+
+
+func _update_interactable_probe() -> void:
+	_current_interactable = InteractProbe.find_best(self)
+	if _current_interactable == null or not _current_interactable.has_method("get_prompt"):
+		_hide_prompt()
+		return
+	var prompt: String = String(_current_interactable.call("get_prompt"))
+	if prompt.is_empty():
+		_hide_prompt()
+		return
+	_prompt_label.text = "[E] %s" % prompt
+	_prompt_panel.visible = true
+	var target_local: Vector2 = to_local(_current_interactable.global_position)
+	_prompt_panel.position = Vector2(round(target_local.x - 18.0), round(target_local.y - 26.0))
+
+
+func _hide_prompt() -> void:
+	_current_interactable = null
+	if _prompt_panel != null:
+		_prompt_panel.visible = false
 
 
 # TODO(HOOK): short flutter-hop animation / gliding across small gaps.
