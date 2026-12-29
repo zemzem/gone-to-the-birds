@@ -59,7 +59,13 @@ func _ready() -> void:
 	camera.position_smoothing_enabled = false
 	camera.enabled = true
 	_create_prompt_bubble()
+	Inventory.first_discovery.connect(_on_first_discovery)
 	_refresh_sprite()
+
+
+func _on_first_discovery(_item_id: String) -> void:
+	if state == State.IDLE or state == State.WALK:
+		start_hold_up()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -69,6 +75,10 @@ func _unhandled_input(event: InputEvent) -> void:
 		if _current_interactable.has_method("interact"):
 			_current_interactable.call("interact", self)
 			get_viewport().set_input_as_handled()
+			return
+	if event.is_action_pressed("use_item"):
+		ToolController.use_selected_item(self)
+		get_viewport().set_input_as_handled()
 
 
 func _physics_process(delta: float) -> void:
@@ -85,6 +95,7 @@ func _physics_process(delta: float) -> void:
 		_hide_prompt()
 		_refresh_sprite()
 		_update_camera_snap()
+		queue_redraw()
 		return
 
 	if state in [State.FISHING, State.IN_DIALOGUE, State.IN_MENU, State.IN_CUTSCENE]:
@@ -93,12 +104,26 @@ func _physics_process(delta: float) -> void:
 		_step_idle_anim(delta)
 		_refresh_sprite()
 		_update_camera_snap()
+		queue_redraw()
 		return
 
 	_process_movement(delta)
 	_update_interactable_probe()
 	_refresh_sprite()
 	_update_camera_snap()
+	queue_redraw()
+
+
+func _draw() -> void:
+	if state != State.IDLE and state != State.WALK:
+		return
+	var check: Dictionary = ToolController.is_target_valid_for_selected(self)
+	if not bool(check.get("show", false)):
+		return
+	var tile: Vector2i = get_target_tile()
+	var tl: Vector2 = to_local(GridUtil.tile_to_world_origin(tile))
+	var col: Color = Color(1.0, 1.0, 1.0, 0.75) if bool(check.get("valid", false)) else Color(0.95, 0.25, 0.25, 0.75)
+	draw_rect(Rect2(tl, Vector2(float(Config.TILE_SIZE), float(Config.TILE_SIZE))), col, false, 1.0)
 
 
 func _process_movement(delta: float) -> void:
@@ -156,30 +181,22 @@ func _apply_corner_slide(dir: Vector2, step_dist: float) -> void:
 
 
 func _update_facing_from_input() -> void:
-	if Input.is_action_just_pressed("move_up"):
-		facing = "up"
-	elif Input.is_action_just_pressed("move_down"):
-		facing = "down"
-	elif Input.is_action_just_pressed("move_left"):
-		facing = "left"
-	elif Input.is_action_just_pressed("move_right"):
-		facing = "right"
-	else:
-		# Fallback when key is held without a fresh press
-		var vx: float = Input.get_axis("move_left", "move_right")
-		var vy: float = Input.get_axis("move_up", "move_down")
-		if absf(vx) > 0.1 and absf(vy) < 0.1:
-			facing = "right" if vx > 0.0 else "left"
-		elif absf(vy) > 0.1 and absf(vx) < 0.1:
-			facing = "down" if vy > 0.0 else "up"
+	for pair: Array in [["move_up", "up"], ["move_down", "down"], ["move_left", "left"], ["move_right", "right"]]:
+		if Input.is_action_just_pressed(String(pair[0])):
+			facing = String(pair[1])
+			return
+	var vx: float = Input.get_axis("move_left", "move_right")
+	var vy: float = Input.get_axis("move_up", "move_down")
+	if absf(vx) > 0.1 and absf(vy) < 0.1:
+		facing = "right" if vx > 0.0 else "left"
+	elif absf(vy) > 0.1 and absf(vx) < 0.1:
+		facing = "down" if vy > 0.0 else "up"
 
 
 func _current_move_speed() -> float:
 	if is_sneaking:
 		return Config.PLAYER_SNEAK_SPEED
-	if energy <= 0:
-		return Config.PLAYER_EXHAUSTED_SPEED
-	return Config.PLAYER_WALK_SPEED
+	return Config.PLAYER_EXHAUSTED_SPEED if energy <= 0 else Config.PLAYER_WALK_SPEED
 
 
 func _step_idle_anim(delta: float) -> void:
@@ -190,63 +207,49 @@ func _step_idle_anim(delta: float) -> void:
 
 
 func _refresh_sprite() -> void:
-	var anim_name: String = "idle"
-	if state == State.WALK:
-		anim_name = "walk"
-	elif state == State.USE_TOOL:
-		anim_name = "tool"
-	elif state == State.HOLD_UP:
-		anim_name = "hold_up"
+	var anim_name: String = "walk" if state == State.WALK else ("tool" if state == State.USE_TOOL else ("hold_up" if state == State.HOLD_UP else "idle"))
 	var variant: String = "%s_%s_%d" % [facing, anim_name, _anim_frame]
 	if variant != _last_variant:
 		_last_variant = variant
 		sprite.texture = Art.get_texture("puffin", variant)
 
 
+const FACING_VECS: Dictionary = {
+	"up": Vector2(0.0, -1.0),
+	"down": Vector2(0.0, 1.0),
+	"left": Vector2(-1.0, 0.0),
+	"right": Vector2(1.0, 0.0),
+}
+
+
 func get_facing_vector() -> Vector2:
-	match facing:
-		"up":
-			return Vector2(0.0, -1.0)
-		"down":
-			return Vector2(0.0, 1.0)
-		"left":
-			return Vector2(-1.0, 0.0)
-		"right":
-			return Vector2(1.0, 0.0)
-	return Vector2(0.0, 1.0)
+	return FACING_VECS.get(facing, Vector2(0.0, 1.0)) as Vector2
 
 
 func get_target_tile() -> Vector2i:
-	var probe: Vector2 = global_position + get_facing_vector() * Config.PLAYER_TARGET_REACH_PX
-	return GridUtil.world_to_tile(probe)
+	return GridUtil.world_to_tile(global_position + get_facing_vector() * Config.PLAYER_TARGET_REACH_PX)
 
 
 func set_facing(dir_name: String) -> void:
-	if dir_name in ["up", "down", "left", "right"]:
+	if FACING_VECS.has(dir_name):
 		facing = dir_name
 		_refresh_sprite()
 
 
 func set_camera_limits(bounds: Rect2i) -> void:
 	_area_bounds = bounds
-	if bounds.size.x < Config.VIEW_W or bounds.size.y < Config.VIEW_H:
-		camera.limit_left = -100000
-		camera.limit_top = -100000
-		camera.limit_right = 100000
-		camera.limit_bottom = 100000
-	else:
-		camera.limit_left = bounds.position.x
-		camera.limit_top = bounds.position.y
-		camera.limit_right = bounds.end.x
-		camera.limit_bottom = bounds.end.y
+	var small: bool = bounds.size.x < Config.VIEW_W or bounds.size.y < Config.VIEW_H
+	camera.limit_left = -100000 if small else bounds.position.x
+	camera.limit_top = -100000 if small else bounds.position.y
+	camera.limit_right = 100000 if small else bounds.end.x
+	camera.limit_bottom = 100000 if small else bounds.end.y
 	_update_camera_snap()
 
 
 func _update_camera_snap() -> void:
 	if _area_bounds.size.x > 0 and (_area_bounds.size.x < Config.VIEW_W or _area_bounds.size.y < Config.VIEW_H):
-		var cx: float = float(_area_bounds.position.x) + float(_area_bounds.size.x) * 0.5
-		var cy: float = float(_area_bounds.position.y) + float(_area_bounds.size.y) * 0.5
-		camera.global_position = Vector2(round(cx), round(cy))
+		var c: Vector2 = Vector2(_area_bounds.position) + Vector2(_area_bounds.size) * 0.5
+		camera.global_position = Vector2(round(c.x), round(c.y))
 	else:
 		camera.position = Vector2.ZERO
 

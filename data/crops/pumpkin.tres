@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CropDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/crop_def.gd" id="1_crop"]
+
+[resource]
+script = ExtResource("1_crop")
+id = "pumpkin"
+seed_item = "pumpkin_seed"
+yield_item = "pumpkin"
+seasons = PackedStringArray("fall")
+days_to_mature = 8
+regrow_days = 0
+art_key = "crop_pumpkin"
