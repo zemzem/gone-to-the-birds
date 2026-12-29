@@ -42,6 +42,11 @@ func _ready() -> void:
 	Game.open_modal_requested.connect(_on_open_modal_requested)
 	GameClock.morning_summary_requested.connect(_on_morning_summary_requested)
 
+	if DisplayServer.get_name() == "headless":
+		var res: Dictionary = SmokeTest.run_all()
+		assert(bool(res["ok"]), "Headless SmokeTest failed: %s" % str(res["errors"]))
+		print("[P13] Headless SmokeTest passed (%d Art keys, %d/20 island seeds)." % [int(res["art_keys"]), int(res["seeds_passed"])])
+
 	load_area(TITLE_SCENE, "title")
 
 

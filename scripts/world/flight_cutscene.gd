@@ -150,12 +150,13 @@ func _draw() -> void:
 	# Deep ocean backdrop
 	draw_rect(Rect2(0.0, 0.0, float(Config.VIEW_W), float(Config.VIEW_H)), deep)
 
-	# Animated whitecap ocean ripples
+	# Animated whitecap ocean ripples with gentle wave motion
 	for row: int in range(0, Config.VIEW_H, 16):
 		for col_x: int in range(-32, Config.VIEW_W + 32, 32):
 			var rx: float = round(float(col_x) - _sea_offset + float((row >> 4) % 2) * 16.0)
-			draw_rect(Rect2(rx, float(row + 6), 8.0, 1.0), shallow)
-			draw_rect(Rect2(rx + 2.0, float(row + 5), 4.0, 1.0), foam * Color(1, 1, 1, 0.55))
+			var wave_y: float = round(sin(_elapsed * 3.0 + float(col_x) * 0.05) * 1.2)
+			draw_rect(Rect2(rx, float(row + 6) + wave_y, 8.0, 1.0), shallow)
+			draw_rect(Rect2(rx + 2.0, float(row + 5) + wave_y, 4.0, 1.0), foam * Color(1, 1, 1, 0.55))
 
 	# Passing oblique islands below (top face grass + front cliff edge + sand rim)
 	for isl: Dictionary in _islands:
