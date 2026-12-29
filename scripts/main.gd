@@ -4,6 +4,7 @@ extends Node
 
 const DebugWorldDrawScript = preload("res://scripts/util/debug_world_draw.gd")
 const P0_TEST_SHEET_SCENE: String = "res://scenes/p0_test_sheet.tscn"
+const BIRD_ISLAND_SCENE: String = "res://scenes/bird_island.tscn"
 
 @onready var _area_root: Node2D = $AreaRoot
 @onready var _debug_overlay: Control = $UI/DebugOverlay
@@ -22,7 +23,7 @@ func _ready() -> void:
 	_area_root.add_child(_debug_world_draw)
 	_debug_overlay.call("bind_world_drawer", _debug_world_draw)
 
-	load_area(P0_TEST_SHEET_SCENE, "p0_test_sheet")
+	load_area(BIRD_ISLAND_SCENE, "bird_island")
 
 
 func load_area(scene_path: String, area_id: String) -> void:

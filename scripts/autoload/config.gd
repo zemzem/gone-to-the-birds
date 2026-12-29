@@ -31,6 +31,56 @@ const ISLAND_HEIGHT: int = 60
 const INTERIOR_WIDTH: int = 12
 const INTERIOR_HEIGHT: int = 9
 
+# --- Bird Island Fixed Geography (Section 4.4) ---
+const ISLAND_NORTH_TOP_END: int = 2
+const ISLAND_NORTH_FACE_END: int = 5
+const ISLAND_WEST_CLIFF_END: int = 3
+const ISLAND_EAST_CLIFF_START: int = 76
+const ISLAND_HEADLAND_END_Y: int = 56
+const ISLAND_TERRACE_FACE_Y: int = 18
+const ISLAND_TERRACE_HEIGHT: int = 2
+const ISLAND_STAIR_WEST_X: int = 20
+const ISLAND_STAIR_EAST_X: int = 58
+const ISLAND_STAIR_WIDTH: int = 2
+const ISLAND_BEACH_START_Y: int = 50
+const ISLAND_WET_SAND_Y: int = 55
+const ISLAND_FOAM_Y: int = 56
+const ISLAND_SHALLOW_Y: int = 57
+const ISLAND_DEEP_START_Y: int = 58
+const ISLAND_DOCK_RECT: Rect2i = Rect2i(40, 54, 3, 4)
+const ISLAND_ARRIVAL_SPAWN: Vector2i = Vector2i(41, 56)
+const ISLAND_FLOOD_START: Vector2i = Vector2i(41, 55)
+const ISLAND_POND_RECT: Rect2i = Rect2i(40, 6, 9, 7)
+const ISLAND_WATERFALL_X: int = 43
+const ISLAND_WATERFALL_WIDTH: int = 2
+const ISLAND_UNCLE_RECT: Rect2i = Rect2i(14, 24, 5, 3)
+const ISLAND_UNCLE_DOOR: Vector2i = Vector2i(16, 26)
+const ISLAND_UNCLE_SPAWN: Vector2i = Vector2i(16, 27)
+const ISLAND_CRATE_TILE: Vector2i = Vector2i(19, 27)
+const ISLAND_MAILBOX_TILE: Vector2i = Vector2i(13, 27)
+const ISLAND_WELCOME_PACK_TILE: Vector2i = Vector2i(15, 27)
+const ISLAND_FARM_RECT: Rect2i = Rect2i(10, 30, 13, 9)
+const ISLAND_FARM_GATE: Vector2i = Vector2i(16, 30)
+const ISLAND_PLAZA_RECT: Rect2i = Rect2i(38, 30, 8, 6)
+const ISLAND_NOTICE_BOARD_TILE: Vector2i = Vector2i(39, 30)
+const ISLAND_MARKET_STALL_RECT: Rect2i = Rect2i(42, 30, 3, 1)
+const ISLAND_BIRDBATH_TILE: Vector2i = Vector2i(41, 33)
+const ISLAND_VILLAGER_LOTS: Array[Vector2i] = [
+	Vector2i(32, 23),
+	Vector2i(50, 23),
+	Vector2i(62, 23),
+	Vector2i(32, 40),
+	Vector2i(52, 40),
+	Vector2i(64, 40),
+]
+const ISLAND_VILLAGER_LOT_SIZE: Vector2i = Vector2i(5, 3)
+const ISLAND_VILLAGER_PICK_COUNT: int = 3
+const ISLAND_CLIFF_MIN_RUN: int = 4
+const ISLAND_CLIFF_STAIR_MARGIN: int = 3
+const ISLAND_CLIFF_POND_LOCK_MIN_X: int = 38
+const ISLAND_CLIFF_POND_LOCK_MAX_X: int = 50
+const ISLAND_VERIFY_SEED_COUNT: int = 20
+
 # --- Player & Movement ---
 const PLAYER_WALK_SPEED: float = 90.0
 const PLAYER_SNEAK_SPEED: float = 40.0
