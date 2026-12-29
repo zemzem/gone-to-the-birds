@@ -118,6 +118,9 @@ static func apply_rollover(island: Node, days_elapsed: int) -> void:
 				rock.hp = Config.ROCK_HITS
 				rock.set_broken(false)
 
+	var grid: WorldGrid = island.get("grid") as WorldGrid
+	ForageSpawner.spawn_daily_forage(island, grid)
+
 	var p: Player = island.get("player") as Player
 	if p != null and is_instance_valid(p):
 		p.set_energy(Config.MAX_ENERGY)

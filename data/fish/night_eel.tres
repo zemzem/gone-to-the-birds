@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FishDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fish_def.gd" id="1_fdef"]
+
+[resource]
+script = ExtResource("1_fdef")
+id = "night_eel"
+display_name = "Night Eel"
+water = "sea"
+seasons = PackedStringArray("fall", "winter")
+hour_from = 19
+hour_to = 4
+weight = 4
+sell_price = 260
+art_key = "fish_night_eel"

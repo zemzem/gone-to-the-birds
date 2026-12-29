@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FishDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fish_def.gd" id="1_fdef"]
+
+[resource]
+script = ExtResource("1_fdef")
+id = "shore_minnow"
+display_name = "Shore Minnow"
+water = "sea"
+seasons = PackedStringArray("spring", "summer", "fall", "winter")
+hour_from = 0
+hour_to = 24
+weight = 10
+sell_price = 40
+art_key = "fish_shore_minnow"
