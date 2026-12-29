@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "snow_moth"
+display_name = "Snow Moth"
+description = "Drawn to warm glowing house windows on winter nights."
+category = "critter"
+max_stack = 99
+buy_price = 0
+sell_price = 150
+energy = 0
+art_key = "critter_snow_moth"
+tags = PackedStringArray("critter")

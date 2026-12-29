@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "dragonfly"
+display_name = "Dragonfly"
+description = "Zips swiftly over clear summer and fall shores."
+category = "critter"
+max_stack = 99
+buy_price = 0
+sell_price = 180
+energy = 0
+art_key = "critter_dragonfly"
+tags = PackedStringArray("critter")

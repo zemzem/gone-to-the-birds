@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "net"
+display_name = "Bug Net"
+description = "Catches butterflies, beetles, and pond critters."
+category = "tool"
+max_stack = 1
+buy_price = 0
+sell_price = 0
+energy = 0
+art_key = "tool_net"
+tags = PackedStringArray("tool")

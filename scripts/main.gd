@@ -1,6 +1,6 @@
 extends Node
 ## Main scene root following Section 20 hierarchy: AreaRoot, UI, Fade.
-## Coordinates area transitions with 0.3 s black fade and mounts UI panels.
+## Manages active area transitions, HUD widgets, and exclusive modal panels.
 
 const DebugWorldDrawScript = preload("res://scripts/util/debug_world_draw.gd")
 const P0_TEST_SHEET_SCENE: String = "res://scenes/p0_test_sheet.tscn"
@@ -10,10 +10,12 @@ const BIRD_ISLAND_SCENE: String = "res://scenes/bird_island.tscn"
 @onready var _area_root: Node2D = $AreaRoot
 @onready var _debug_overlay: Control = $UI/DebugOverlay
 @onready var _dialogue_box: Control = $UI/DialogueBox
+@onready var _inventory_panel: Control = $UI/InventoryPanel
 @onready var _fade_rect: ColorRect = $Fade/FadeRect
 
 var _active_area: Node = null
 var _debug_world_draw: Node2D = null
+var _active_modal: Control = null
 
 
 func _ready() -> void:
@@ -25,6 +27,7 @@ func _ready() -> void:
 	_area_root.add_child(_debug_world_draw)
 	_debug_overlay.call("bind_world_drawer", _debug_world_draw)
 
+	_inventory_panel.connect("closed", _on_modal_closed)
 	Game.area_transition_requested.connect(_on_area_transition_requested)
 	Game.dialogue_requested.connect(_on_dialogue_requested)
 
@@ -34,7 +37,65 @@ func _ready() -> void:
 		load_area(CITY_APARTMENT_SCENE, "city_apartment")
 
 
+func _unhandled_input(event: InputEvent) -> void:
+	if Game.is_transitioning or bool(_dialogue_box.call("is_active")):
+		return
+	if event.is_action_pressed("inventory"):
+		if _active_modal == _inventory_panel:
+			close_active_modal()
+		elif _active_modal == null and Game.current_area_id != "flight_cutscene":
+			open_modal(_inventory_panel)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("pause") and _active_modal != null:
+		close_active_modal()
+		get_viewport().set_input_as_handled()
+
+
+func open_modal(panel: Control) -> void:
+	if _active_modal != null:
+		close_active_modal()
+	_active_modal = panel
+	var p: Player = _find_player()
+	if p != null:
+		p.state = Player.State.IN_MENU
+	if panel.has_method("open_panel"):
+		panel.call("open_panel")
+	else:
+		panel.visible = true
+
+
+func close_active_modal() -> void:
+	if _active_modal == null:
+		return
+	var panel: Control = _active_modal
+	_active_modal = null
+	if panel.has_method("close_panel"):
+		panel.call("close_panel")
+	else:
+		panel.visible = false
+	_restore_player_from_menu()
+
+
+func _on_modal_closed() -> void:
+	_active_modal = null
+	_restore_player_from_menu()
+
+
+func _restore_player_from_menu() -> void:
+	var p: Player = _find_player()
+	if p != null and p.state == Player.State.IN_MENU:
+		p.state = Player.State.IDLE
+
+
+func _find_player() -> Player:
+	var list: Array[Node] = get_tree().get_nodes_in_group("player")
+	if list.is_empty():
+		return null
+	return list[0] as Player
+
+
 func load_area(scene_path: String, area_id: String) -> void:
+	close_active_modal()
 	if _active_area != null and is_instance_valid(_active_area):
 		_active_area.queue_free()
 		_active_area = null

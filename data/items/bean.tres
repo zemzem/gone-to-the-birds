@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "bean"
+display_name = "Garden Bean"
+description = "Sweet summer pods that keep regrowing."
+category = "crop"
+max_stack = 99
+buy_price = 0
+sell_price = 45
+energy = 12
+art_key = "crop_bean"
+tags = PackedStringArray("crop", "food", "summer")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "pinecone"
+display_name = "Pinecone"
+description = "A neat winter cone dropped in the frost."
+category = "forage"
+max_stack = 99
+buy_price = 0
+sell_price = 15
+energy = 0
+art_key = "forage_pinecone"
+tags = PackedStringArray("forage", "winter")
