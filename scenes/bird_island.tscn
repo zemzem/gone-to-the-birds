@@ -1,0 +1,27 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/bird_island.gd" id="1_island"]
+
+[node name="BirdIsland" type="Node2D"]
+script = ExtResource("1_island")
+
+[node name="Ground" type="TileMapLayer" parent="."]
+
+[node name="Overlay" type="TileMapLayer" parent="."]
+
+[node name="CliffsOrWalls" type="TileMapLayer" parent="."]
+
+[node name="Entities" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Critters" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="DayTint" type="CanvasModulate" parent="."]
+color = Color(1, 1, 1, 1)
+
+[node name="Weather" type="CPUParticles2D" parent="."]
+emitting = false
+
+[node name="PreviewCamera" type="Camera2D" parent="."]
+position_smoothing_enabled = false
