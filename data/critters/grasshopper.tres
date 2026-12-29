@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CritterDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/critter_def.gd" id="1_cdef"]
+
+[resource]
+script = ExtResource("1_cdef")
+id = "grasshopper"
+display_name = "Grasshopper"
+seasons = PackedStringArray("summer", "fall")
+hour_from = 8
+hour_to = 19
+habitat = "grass"
+needs_clear_weather = false
+move_style = "hop"
+alert_radius_px = 40.0
+sell_price = 80
+art_key = "critter_grasshopper"

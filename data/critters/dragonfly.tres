@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CritterDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/critter_def.gd" id="1_cdef"]
+
+[resource]
+script = ExtResource("1_cdef")
+id = "dragonfly"
+display_name = "Dragonfly"
+seasons = PackedStringArray("summer", "fall")
+hour_from = 9
+hour_to = 18
+habitat = "shore_air"
+needs_clear_weather = true
+move_style = "hover"
+alert_radius_px = 48.0
+sell_price = 180
+art_key = "critter_dragonfly"

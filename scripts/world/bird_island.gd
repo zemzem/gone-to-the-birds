@@ -6,6 +6,7 @@ extends Node2D
 const PlayerScene = preload("res://scenes/player.tscn")
 const HouseScene = preload("res://scenes/house.tscn")
 const NpcScene = preload("res://scenes/npc.tscn")
+const BobberScene = preload("res://scenes/bobber.tscn")
 const SimpleInteractableScript = preload("res://scripts/entities/simple_interactable.gd")
 const ObliquePropScript = preload("res://scripts/entities/oblique_prop.gd")
 const GroundItemScene = preload("res://scenes/ground_item.tscn")
@@ -24,6 +25,7 @@ const VILLAGER_HOUSE_KEYS: Array[String] = ["house_pippa", "house_bram", "house_
 var grid: WorldGrid = null
 var player: Player = null
 var farm_manager: FarmManager = null
+var critter_spawner: CritterSpawner = null
 var trees_by_id: Dictionary = {}
 var rocks_by_id: Dictionary = {}
 var _tile_coords: Dictionary = {}
@@ -42,9 +44,16 @@ func _ready() -> void:
 	farm_manager.name = "FarmManager"
 	add_child(farm_manager)
 
+	critter_spawner = CritterSpawner.new()
+	critter_spawner.name = "CritterSpawner"
+	add_child(critter_spawner)
+
 	build_island(Game.world_seed)
 	farm_manager.bind(grid, overlay_layer, entities_root, _tile_coords)
+	critter_spawner.bind(grid, critters_root)
 	_apply_saved_island_state()
+	if (SaveManager.island_state.get("ground_items", []) as Array).is_empty():
+		ForageSpawner.spawn_daily_forage(self, grid)
 
 	var spawn_tile: Vector2i = Game.pending_spawn_tile
 	if spawn_tile == Vector2i(-1, -1):
@@ -56,6 +65,27 @@ func _ready() -> void:
 	_build_dock_tip_interactable()
 	_build_welcome_pack()
 	day_tint.color = GameClock.get_outdoor_tint()
+
+
+func try_catch_critter(p: Player, tile: Vector2i) -> bool:
+	return critter_spawner != null and critter_spawner.try_catch_critter(p, tile)
+
+
+func try_start_fishing(p: Player, target_tile: Vector2i) -> bool:
+	if grid == null:
+		return false
+	var w_kind: int = grid.get_water_kind(target_tile)
+	if w_kind == WorldGrid.WaterKind.NONE:
+		return false
+	var dir_v: Vector2 = p.get_facing_vector()
+	var cast_tile: Vector2i = GridUtil.world_to_tile(p.global_position) + Vector2i(int(dir_v.x) * 2, int(dir_v.y) * 2)
+	if not grid.in_bounds(cast_tile) or grid.get_water_kind(cast_tile) == WorldGrid.WaterKind.NONE:
+		cast_tile = target_tile
+	var water_str: String = "pond" if w_kind == WorldGrid.WaterKind.POND else "sea"
+	var bobber: FishingBobber = BobberScene.instantiate() as FishingBobber
+	entities_root.add_child(bobber)
+	bobber.setup(p, GridUtil.tile_to_world_center(cast_tile), water_str)
+	return true
 
 
 func _process(_delta: float) -> void:

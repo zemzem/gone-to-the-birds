@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CritterDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/critter_def.gd" id="1_cdef"]
+
+[resource]
+script = ExtResource("1_cdef")
+id = "bark_beetle"
+display_name = "Bark Beetle"
+seasons = PackedStringArray("summer")
+hour_from = 17
+hour_to = 4
+habitat = "trunk"
+needs_clear_weather = false
+move_style = "sit"
+alert_radius_px = 20.0
+sell_price = 200
+art_key = "critter_bark_beetle"

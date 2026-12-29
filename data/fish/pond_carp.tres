@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FishDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fish_def.gd" id="1_fdef"]
+
+[resource]
+script = ExtResource("1_fdef")
+id = "pond_carp"
+display_name = "Pond Carp"
+water = "pond"
+seasons = PackedStringArray("spring", "summer", "fall", "winter")
+hour_from = 0
+hour_to = 24
+weight = 10
+sell_price = 70
+art_key = "fish_pond_carp"

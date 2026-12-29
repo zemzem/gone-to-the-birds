@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CritterDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/critter_def.gd" id="1_cdef"]
+
+[resource]
+script = ExtResource("1_cdef")
+id = "firefly"
+display_name = "Firefly"
+seasons = PackedStringArray("summer")
+hour_from = 19
+hour_to = 4
+habitat = "shore_air"
+needs_clear_weather = false
+move_style = "hover"
+alert_radius_px = 28.0
+sell_price = 120
+art_key = "critter_firefly"

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CritterDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/critter_def.gd" id="1_cdef"]
+
+[resource]
+script = ExtResource("1_cdef")
+id = "snow_moth"
+display_name = "Snow Moth"
+seasons = PackedStringArray("winter")
+hour_from = 18
+hour_to = 4
+habitat = "light"
+needs_clear_weather = false
+move_style = "flutter"
+alert_radius_px = 24.0
+sell_price = 150
+art_key = "critter_snow_moth"

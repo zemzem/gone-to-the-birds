@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="FishDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/fish_def.gd" id="1_fdef"]
+
+[resource]
+script = ExtResource("1_fdef")
+id = "silver_darter"
+display_name = "Silver Darter"
+water = "sea"
+seasons = PackedStringArray("spring", "summer")
+hour_from = 6
+hour_to = 12
+weight = 5
+sell_price = 150
+art_key = "fish_silver_darter"
