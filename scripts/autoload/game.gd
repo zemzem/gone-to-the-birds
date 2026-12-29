@@ -3,6 +3,7 @@ extends Node
 
 signal area_transition_requested(scene_path: String, area_id: String, spawn_tile: Vector2i, facing: String)
 signal dialogue_requested(speaker: String, lines: Array[String], choices: Array[Dictionary], player: Player)
+signal open_modal_requested(modal_name: String)
 
 var current_area_id: String = "title"
 var world_seed: int = 12345

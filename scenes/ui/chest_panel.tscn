@@ -1,0 +1,83 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/chest_panel.gd" id="1_chest"]
+
+[node name="ChestPanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_chest")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Columns" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ChestCol" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Columns/ChestCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.227451, 0.164706, 0.094118, 1)
+theme_override_font_sizes/font_size = 7
+text = "Nest Chest (24)"
+
+[node name="ChestGrid" type="GridContainer" parent="Center/Panel/Margin/VBox/Columns/ChestCol"]
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 6
+
+[node name="BagCol" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Columns"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Columns/BagCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.227451, 0.164706, 0.094118, 1)
+theme_override_font_sizes/font_size = 7
+text = "Backpack (32)"
+
+[node name="BagGrid" type="GridContainer" parent="Center/Panel/Margin/VBox/Columns/BagCol"]
+layout_mode = 2
+theme_override_constants/h_separation = 2
+theme_override_constants/v_separation = 2
+columns = 8
+
+[node name="Hint" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Click an item to transfer | Esc to close"

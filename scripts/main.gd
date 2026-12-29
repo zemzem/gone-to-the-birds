@@ -11,6 +11,8 @@ const BIRD_ISLAND_SCENE: String = "res://scenes/bird_island.tscn"
 @onready var _debug_overlay: Control = $UI/DebugOverlay
 @onready var _dialogue_box: Control = $UI/DialogueBox
 @onready var _inventory_panel: Control = $UI/InventoryPanel
+@onready var _chest_panel: Control = $UI/ChestPanel
+@onready var _crate_panel: Control = $UI/CratePanel
 @onready var _morning_summary: Control = $UI/MorningSummary
 @onready var _fade_rect: ColorRect = $Fade/FadeRect
 
@@ -29,13 +31,26 @@ func _ready() -> void:
 	_debug_overlay.call("bind_world_drawer", _debug_world_draw)
 
 	_inventory_panel.connect("closed", _on_modal_closed)
+	_chest_panel.connect("closed", _on_modal_closed)
+	_crate_panel.connect("closed", _on_modal_closed)
 	_morning_summary.connect("closed", _on_modal_closed)
 	_dialogue_box.connect("dialogue_finished", _sync_sim_pause)
 	Game.area_transition_requested.connect(_on_area_transition_requested)
 	Game.dialogue_requested.connect(_on_dialogue_requested)
+	Game.open_modal_requested.connect(_on_open_modal_requested)
 	GameClock.morning_summary_requested.connect(_on_morning_summary_requested)
 
 	load_area(TITLE_SCENE, "title")
+
+
+func _on_open_modal_requested(modal_name: String) -> void:
+	match modal_name:
+		"chest":
+			open_modal(_chest_panel)
+		"crate":
+			open_modal(_crate_panel)
+		"inventory":
+			open_modal(_inventory_panel)
 
 
 func _unhandled_input(event: InputEvent) -> void:

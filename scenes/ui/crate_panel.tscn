@@ -1,0 +1,93 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/crate_panel.gd" id="1_crate"]
+
+[node name="CratePanel" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_crate")
+
+[node name="Backdrop" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.45)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(310, 165)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 5
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="Cols" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 6
+
+[node name="BagCol" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Cols"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Cols/BagCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.227451, 0.164706, 0.094118, 1)
+theme_override_font_sizes/font_size = 7
+text = "Sellable in Bag (Click to Ship)"
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin/VBox/Cols/BagCol"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BagList" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Cols/BagCol/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CrateCol" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Cols"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Lbl" type="Label" parent="Center/Panel/Margin/VBox/Cols/CrateCol"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.227451, 0.164706, 0.094118, 1)
+theme_override_font_sizes/font_size = 7
+text = "In Shipping Crate"
+
+[node name="Scroll" type="ScrollContainer" parent="Center/Panel/Margin/VBox/Cols/CrateCol"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="CrateList" type="VBoxContainer" parent="Center/Panel/Margin/VBox/Cols/CrateCol/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="TotalLabel" type="Label" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Estimated 05:00 AM Payout: 0 Coins"
+
+[node name="CloseBtn" type="Button" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Close (Esc)"
