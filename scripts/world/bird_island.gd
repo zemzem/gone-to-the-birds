@@ -5,7 +5,9 @@ extends Node2D
 
 const PlayerScene = preload("res://scenes/player.tscn")
 const SimpleInteractableScript = preload("res://scripts/entities/simple_interactable.gd")
+const ObliquePropScript = preload("res://scripts/entities/oblique_prop.gd")
 const PREVIEW_PAN_SPEED: float = 220.0
+const VILLAGER_HOUSE_KEYS: Array[String] = ["house_pippa", "house_bram", "house_lumi"]
 
 @onready var ground_layer: TileMapLayer = $Ground
 @onready var overlay_layer: TileMapLayer = $Overlay
@@ -18,6 +20,8 @@ const PREVIEW_PAN_SPEED: float = 220.0
 
 var grid: WorldGrid = null
 var player: Player = null
+var trees_by_id: Dictionary = {}
+var rocks_by_id: Dictionary = {}
 var _tile_coords: Dictionary = {}
 var _cam_pos: Vector2 = Vector2.ZERO
 
@@ -85,6 +89,30 @@ func build_island(world_seed: int) -> void:
 	grid = BirdIslandGenerator.generate(world_seed)
 	_apply_tileset(GameClock.current_season)
 	_paint_all_layers()
+	_populate_landmarks()
+	var scatter_res: Dictionary = IslandScatter.populate(grid, entities_root, grid.seed_used)
+	trees_by_id = scatter_res["trees"] as Dictionary
+	rocks_by_id = scatter_res["rocks"] as Dictionary
+
+
+func _populate_landmarks() -> void:
+	# Uncle's Nest & chosen villager houses (45% roof fade when player stands behind)
+	_spawn_oblique("house_uncle", Config.ISLAND_UNCLE_RECT.position, "", true, true)
+	for i: int in range(mini(grid.chosen_lots.size(), VILLAGER_HOUSE_KEYS.size())):
+		_spawn_oblique(VILLAGER_HOUSE_KEYS[i], grid.chosen_lots[i], "", true, true)
+	# Homestead & Perch Plaza props
+	_spawn_oblique("shipping_crate", Config.ISLAND_CRATE_TILE, "", true, false)
+	_spawn_oblique("mailbox", Config.ISLAND_MAILBOX_TILE, "", true, false)
+	_spawn_oblique("notice_board", Config.ISLAND_NOTICE_BOARD_TILE, "", true, false)
+	_spawn_oblique("market_stall", Config.ISLAND_MARKET_STALL_RECT.position, "", true, false)
+	_spawn_oblique("birdbath", Config.ISLAND_BIRDBATH_TILE, "", true, false)
+
+
+func _spawn_oblique(key: String, tile: Vector2i, variant: String, solid: bool, fade: bool) -> Node2D:
+	var prop: StaticBody2D = ObliquePropScript.new()
+	entities_root.add_child(prop)
+	prop.call("setup", key, GridUtil.tile_to_world_origin(tile), variant, solid, fade)
+	return prop
 
 
 func get_area_pixel_bounds() -> Rect2i:
