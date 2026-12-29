@@ -31,6 +31,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("debug_5"):
 		GameClock.cycle_season_debug()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("debug_7"):
+		Inventory.give_one_of_everything()
+		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("debug_8"):
 		warp_to_island_debug()
 		get_viewport().set_input_as_handled()
@@ -78,6 +81,9 @@ func warp_to_island_debug() -> void:
 	if not GameClock.intro_completed:
 		GameClock.intro_completed = true
 		EventBus.intro_completed.emit()
+	if not welcome_pack_opened:
+		welcome_pack_opened = true
+		Inventory.grant_welcome_pack()
 	request_area_transition(
 		"res://scenes/bird_island.tscn",
 		"bird_island",

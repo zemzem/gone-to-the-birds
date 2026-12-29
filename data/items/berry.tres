@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "berry"
+display_name = "Meadow Berry"
+description = "Juicy summer berries found on island grass."
+category = "forage"
+max_stack = 99
+buy_price = 0
+sell_price = 25
+energy = 8
+art_key = "forage_berry"
+tags = PackedStringArray("forage", "food", "summer")

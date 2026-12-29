@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "turnip"
+display_name = "Turnip"
+description = "Crisp spring root grown in coastal soil."
+category = "crop"
+max_stack = 99
+buy_price = 0
+sell_price = 60
+energy = 15
+art_key = "crop_turnip"
+tags = PackedStringArray("crop", "food", "spring")

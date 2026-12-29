@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "bark_beetle"
+display_name = "Bark Beetle"
+description = "Rests quietly on tree trunks from dusk until dawn."
+category = "critter"
+max_stack = 99
+buy_price = 0
+sell_price = 200
+energy = 0
+art_key = "critter_bark_beetle"
+tags = PackedStringArray("critter")

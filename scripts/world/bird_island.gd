@@ -6,6 +6,7 @@ extends Node2D
 const PlayerScene = preload("res://scenes/player.tscn")
 const SimpleInteractableScript = preload("res://scripts/entities/simple_interactable.gd")
 const ObliquePropScript = preload("res://scripts/entities/oblique_prop.gd")
+const GroundItemScene = preload("res://scenes/ground_item.tscn")
 const PREVIEW_PAN_SPEED: float = 220.0
 const VILLAGER_HOUSE_KEYS: Array[String] = ["house_pippa", "house_bram", "house_lumi"]
 
@@ -24,11 +25,13 @@ var trees_by_id: Dictionary = {}
 var rocks_by_id: Dictionary = {}
 var _tile_coords: Dictionary = {}
 var _cam_pos: Vector2 = Vector2.ZERO
+var _welcome_pack_node: Node2D = null
 
 
 func _ready() -> void:
 	Game.set_area_id("bird_island")
 	EventBus.season_changed.connect(_on_season_changed)
+	Inventory.drop_requested.connect(_on_inventory_drop_requested)
 	build_island(Game.world_seed)
 	var spawn_tile: Vector2i = Game.pending_spawn_tile
 	if spawn_tile == Vector2i(-1, -1):
@@ -37,8 +40,59 @@ func _ready() -> void:
 	Game.clear_pending_spawn()
 	spawn_player(spawn_tile, spawn_face)
 	_build_dock_tip_interactable()
+	_build_welcome_pack()
 	if Config.DEBUG:
 		_run_p1_seed_verification()
+
+
+func _build_welcome_pack() -> void:
+	if Game.welcome_pack_opened:
+		return
+	_welcome_pack_node = _spawn_oblique("welcome_pack", Config.ISLAND_WELCOME_PACK_TILE, "", false, false)
+	var area: Area2D = SimpleInteractableScript.new()
+	area.position = Vector2(0.0, -4.0)
+	area.call("setup", "Open", _on_open_welcome_pack, Vector2(18.0, 18.0), 0)
+	_welcome_pack_node.add_child(area)
+
+
+func _on_open_welcome_pack(_p: Node) -> void:
+	if Game.welcome_pack_opened:
+		return
+	Game.welcome_pack_opened = true
+	Inventory.grant_welcome_pack()
+	AudioManager.play("task_done")
+	if _welcome_pack_node != null and is_instance_valid(_welcome_pack_node):
+		_welcome_pack_node.queue_free()
+		_welcome_pack_node = null
+	Game.show_dialogue(
+		"Uncle's Welcome Pack",
+		[
+			"Inside you found Uncle's starter tools, 5 Turnip Seeds, and 200 Coins!",
+			"Use 1-8 or Mouse Wheel to pick a hotbar slot, Space to use it, and E to interact.",
+		],
+		[],
+		player
+	)
+
+
+func _on_inventory_drop_requested(item_id: String, count: int) -> void:
+	if player == null or not is_instance_valid(player):
+		return
+	spawn_ground_item(item_id, count, player.global_position, player.global_position + player.get_facing_vector() * 14.0)
+
+
+func spawn_ground_item(
+	item_id: String,
+	count: int,
+	from_pos: Vector2,
+	to_pos: Vector2,
+	coin_amt: int = 0,
+	is_forage: bool = false
+) -> GroundItem:
+	var gi: GroundItem = GroundItemScene.instantiate() as GroundItem
+	entities_root.add_child(gi)
+	gi.setup(item_id, count, from_pos, to_pos, coin_amt, is_forage)
+	return gi
 
 
 func _build_dock_tip_interactable() -> void:

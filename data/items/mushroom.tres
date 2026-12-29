@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ItemDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/item_def.gd" id="1_def"]
+
+[resource]
+script = ExtResource("1_def")
+id = "mushroom"
+display_name = "Forest Mushroom"
+description = "Spotted autumn cap growing near shady trees."
+category = "forage"
+max_stack = 99
+buy_price = 0
+sell_price = 30
+energy = 8
+art_key = "forage_mushroom"
+tags = PackedStringArray("forage", "food", "fall")
