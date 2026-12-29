@@ -1,7 +1,8 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="2_debug_ui"]
+[ext_resource type="PackedScene" path="res://scenes/ui/dialogue_box.tscn" id="3_dialogue"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -10,6 +11,8 @@ script = ExtResource("1_main")
 
 [node name="UI" type="CanvasLayer" parent="."]
 layer = 10
+
+[node name="DialogueBox" parent="UI" instance=ExtResource("3_dialogue")]
 
 [node name="DebugOverlay" parent="UI" instance=ExtResource("2_debug_ui")]
 
