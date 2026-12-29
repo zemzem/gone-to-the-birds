@@ -188,5 +188,7 @@ func _area_id_to_scene(area_id: String) -> String:
 			return "res://scenes/city_apartment.tscn"
 		"city_exterior":
 			return "res://scenes/city_exterior.tscn"
+		"uncle_nest_interior", "npc_house_interior":
+			return "res://scenes/interior.tscn"
 		_:
 			return "res://scenes/bird_island.tscn"

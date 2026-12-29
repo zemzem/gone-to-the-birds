@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=12 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="2_debug_ui"]
@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud_clock.tscn" id="7_clock"]
 [ext_resource type="PackedScene" path="res://scenes/ui/morning_summary.tscn" id="8_summary"]
 [ext_resource type="PackedScene" path="res://scenes/ui/hud_energy.tscn" id="9_energy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/chest_panel.tscn" id="10_chest"]
+[ext_resource type="PackedScene" path="res://scenes/ui/crate_panel.tscn" id="11_crate"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -27,6 +29,10 @@ layer = 10
 [node name="ToastStack" parent="UI" instance=ExtResource("5_toasts")]
 
 [node name="InventoryPanel" parent="UI" instance=ExtResource("6_inv")]
+
+[node name="ChestPanel" parent="UI" instance=ExtResource("10_chest")]
+
+[node name="CratePanel" parent="UI" instance=ExtResource("11_crate")]
 
 [node name="MorningSummary" parent="UI" instance=ExtResource("8_summary")]
 

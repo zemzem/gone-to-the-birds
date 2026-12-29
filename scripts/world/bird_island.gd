@@ -4,9 +4,11 @@ extends Node2D
 ## daily rollover updates, and exports/restores island state for SaveManager.
 
 const PlayerScene = preload("res://scenes/player.tscn")
+const HouseScene = preload("res://scenes/house.tscn")
 const SimpleInteractableScript = preload("res://scripts/entities/simple_interactable.gd")
 const ObliquePropScript = preload("res://scripts/entities/oblique_prop.gd")
 const GroundItemScene = preload("res://scenes/ground_item.tscn")
+const VILLAGER_OWNERS: Array[String] = ["pippa", "bram", "lumi"]
 const VILLAGER_HOUSE_KEYS: Array[String] = ["house_pippa", "house_bram", "house_lumi"]
 
 @onready var ground_layer: TileMapLayer = $Ground
@@ -52,7 +54,6 @@ func _ready() -> void:
 	spawn_player(spawn_tile, spawn_face)
 	_build_dock_tip_interactable()
 	_build_welcome_pack()
-	_build_uncle_door_rest_stub()
 	day_tint.color = GameClock.get_outdoor_tint()
 
 
@@ -115,22 +116,40 @@ func _on_rollover_triggered(days_elapsed: int) -> void:
 
 
 func _populate_landmarks() -> void:
-	var win_variant: String = "night" if GameClock.is_dusk_or_night() else ""
-	_spawn_oblique("house_uncle", Config.ISLAND_UNCLE_RECT.position, win_variant, true, true)
+	_spawn_house("uncle", "house_uncle", Config.ISLAND_UNCLE_RECT.position)
 	for i: int in range(mini(grid.chosen_lots.size(), VILLAGER_HOUSE_KEYS.size())):
-		_spawn_oblique(VILLAGER_HOUSE_KEYS[i], grid.chosen_lots[i], win_variant, true, true)
-	_spawn_oblique("shipping_crate", Config.ISLAND_CRATE_TILE, "", true, false)
-	_spawn_oblique("mailbox", Config.ISLAND_MAILBOX_TILE, "", true, false)
+		_spawn_house(VILLAGER_OWNERS[i], VILLAGER_HOUSE_KEYS[i], grid.chosen_lots[i])
+
+	var crate_node: Node2D = _spawn_oblique("shipping_crate", Config.ISLAND_CRATE_TILE, "", true, false)
+	var crate_area: Area2D = SimpleInteractableScript.new()
+	crate_area.position = Vector2(0.0, -4.0)
+	crate_area.call("setup", "Ship", func(_p: Node) -> void: Game.open_modal_requested.emit("crate"), Vector2(20.0, 18.0), 0)
+	crate_node.add_child(crate_area)
+
+	var mail_node: Node2D = _spawn_oblique("mailbox", Config.ISLAND_MAILBOX_TILE, "", true, false)
+	var mail_area: Area2D = SimpleInteractableScript.new()
+	mail_area.position = Vector2(0.0, -4.0)
+	mail_area.call(
+		"setup",
+		"Read",
+		func(_p: Node) -> void:
+			# TODO(HOOK): letters from Mom and island villagers.
+			Game.show_dialogue("Mailbox", ["No new letters today."], [], player),
+		Vector2(18.0, 18.0),
+		0
+	)
+	mail_node.add_child(mail_area)
+
 	_spawn_oblique("notice_board", Config.ISLAND_NOTICE_BOARD_TILE, "", true, false)
 	_spawn_oblique("market_stall", Config.ISLAND_MARKET_STALL_RECT.position, "", true, false)
 	_spawn_oblique("birdbath", Config.ISLAND_BIRDBATH_TILE, "", true, false)
 
 
-func _build_uncle_door_rest_stub() -> void:
-	var area: Area2D = SimpleInteractableScript.new()
-	area.global_position = GridUtil.tile_to_world_center(Config.ISLAND_UNCLE_DOOR) + Vector2(0.0, 8.0)
-	area.call("setup", "Rest", func(_p: Node) -> void: Game.rest_in_nest_bed(player), Vector2(20.0, 14.0), 0)
-	entities_root.add_child(area)
+func _spawn_house(owner_id: String, art_key: String, lot_tile: Vector2i) -> HouseEntity:
+	var h: HouseEntity = HouseScene.instantiate() as HouseEntity
+	entities_root.add_child(h)
+	h.setup(owner_id, art_key, lot_tile)
+	return h
 
 
 func _build_welcome_pack() -> void:
