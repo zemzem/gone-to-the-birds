@@ -120,6 +120,11 @@ func _build_villager_furniture() -> void:
 	_add_prop("table", Vector2i(5, 4), "", true)
 	_add_prop("dresser", Vector2i(8, 3), "", true)
 	_add_prop("potted_plant", Vector2i(10, 6), "", true)
+	var npc_packed: PackedScene = load("res://scenes/npc.tscn") as PackedScene
+	if npc_packed != null:
+		var resident: NpcEntity = npc_packed.instantiate() as NpcEntity
+		entities_root.add_child(resident)
+		resident.setup(Game.interior_owner_id, Vector2i(4, 5), null, true)
 
 
 func _on_read_welcome_letter(_p: Node) -> void:

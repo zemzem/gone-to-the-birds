@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="NpcDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/npc_def.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+id = "lumi"
+display_name = "Lumi"
+species = "Kingfisher"
+art_key = "npc_lumi"
+primary_colour = Color(0.118, 0.459, 0.541, 1)
+accent_colour = Color(0.851, 0.455, 0.22, 1)
+beak_colour = Color(0.188, 0.212, 0.251, 1)
+roof_colour = Color(0.275, 0.529, 0.71, 1)
+personality = "dreamy"
+likes = PackedStringArray("firefly", "mushroom")
+dislikes = PackedStringArray("stick")
+persona_prompt = "A dreamy, curious kingfisher fascinated by glowing fireflies, forest mushrooms, pond reflections, and completing field guides."
+dialogue = {
+"first_meet": ["Oh! A puffin from across the sea... I'm Lumi! Your beak looks like a sunset.", "I love watching the waterfall pond and sketching critters in my notebook."],
+"rain": ["Raindrops draw concentric rings on the water — like tiny music notes.", "I'm staying near my doorway listening to the roof patter.", "Butterflies hide when it rains, so let's wait for clear skies."],
+"morning": ["Morning light turns the shallow sea into pale turquoise glass.", "Have you logged many discoveries in your Field Guide yet?", "Sneak with Shift if you want to get close to shy bugs!"],
+"afternoon": ["Sometimes I stare at the waterfall until I forget what hour it is.", "Dragonflies hover over the shore like miniature jewels.", "Every season paints the whole island in a brand-new palette."],
+"evening": ["Twilight is my favorite — the sky melts from peach into deep indigo.", "If it's summer, watch for fireflies drifting along the shore air!", "The stars over Bird Island are so much brighter than in the city."],
+"spring": ["Pond skaters are already gliding across the upper terrace water.", "Wild herbs smell so fresh after a spring shower.", "Everything feels like a brand-new chapter in spring."],
+"summer": ["Fireflies are like little lanterns carrying wishes across the sand.", "Summer greens are so lush and deep!", "Try casting your fishing rod into the terrace pond someday."],
+"fall": ["Spotted mushrooms love the cool autumn grass.", "The wind sounds softer when the leaves turn gold.", "Crickets tune up their violins right around five o'clock."],
+"winter": ["Snowflakes catch on my crest feathers like tiny stars.", "Snow moths flutter near our glowing windows after dark.", "Even in winter, the ocean stays bright and liquid blue."],
+"generic": ["Isn't it lovely how everything you touch on this island responds?", "I wonder what clouds look like when you're flying right beside them.", "If you ever find something glowing, please show me!"],
+"gift_liked": ["Ooh, it's enchanting! You remembered what I love!"],
+"gift_neutral": ["How sweet — I'll keep this on my desk!"],
+"gift_disliked": ["Oh, a plain stick... I already have plenty on the ground."],
+}

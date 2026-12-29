@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/npc_def.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+id = "gully"
+display_name = "Gully"
+species = "Pelican"
+art_key = "npc_gully"
+primary_colour = Color(0.863, 0.886, 0.91, 1)
+accent_colour = Color(1, 1, 1, 1)
+beak_colour = Color(0.949, 0.761, 0.286, 1)
+roof_colour = Color(0.788, 0.357, 0.282, 1)
+personality = "jovial"
+likes = PackedStringArray("shore_minnow", "silver_darter")
+dislikes = PackedStringArray("pinecone")
+persona_prompt = "A jovial, booming-voiced pelican shopkeeper who runs the Perch Plaza Market Stall from 09:00 to 17:00 on clear and snowy days."
+dialogue = {
+"first_meet": ["Ahoy there, young puffin! Name's Gully — proprietor of Perch Plaza's finest Market Stall!", "Swing by between 9 and 5 on dry days for seasonal seeds or quick cash for your haul!"],
+"generic": ["Fresh seasonal seeds right here! Shift-click to buy five at a scoop!", "Need coins on the spot? I buy anything sellable at 80% — or ship it in your crate for full value at dawn!", "Best perch in the plaza, guaranteed!"],
+}

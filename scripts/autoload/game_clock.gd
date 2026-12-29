@@ -214,7 +214,8 @@ func _run_rollover_pipeline(days_elapsed: int) -> void:
 		EventBus.season_changed.emit(current_season)
 	_roll_daily_weather()
 
-	# 3. Notify all systems (crops, trees, rocks, forage, NPCs, energy) via single rollover signal
+	# 3. Reset villager daily flags & generate requests, then notify all world systems
+	NpcState.on_rollover(days_elapsed)
 	EventBus.rollover_triggered.emit(days_elapsed)
 	EventBus.day_started.emit(d)
 	SaveManager.save_game()

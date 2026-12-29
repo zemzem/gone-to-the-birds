@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="NpcDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/npc_def.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+id = "bram"
+display_name = "Bram"
+species = "Barn Owl"
+art_key = "npc_bram"
+primary_colour = Color(0.702, 0.549, 0.329, 1)
+accent_colour = Color(0.949, 0.902, 0.808, 1)
+beak_colour = Color(0.541, 0.463, 0.361, 1)
+roof_colour = Color(0.416, 0.455, 0.522, 1)
+personality = "gruff"
+likes = PackedStringArray("pumpkin", "pond_carp")
+dislikes = PackedStringArray("berry")
+persona_prompt = "A gruff yet deeply thoughtful barn owl who appreciates quiet pond fishing, sturdy timber, autumn pumpkins, and honest work."
+dialogue = {
+"first_meet": ["Hoo... so you're the puffin who inherited the old nest. Name's Bram.", "Keep the cliffs quiet and treat the island kindly, and we'll get along fine."],
+"rain": ["Hmph. Wet feathers weigh a ton. Staying close to the eaves today.", "Rain's good for the soil, at least. Saves hauling a watering can.", "Fish bite quicker when ripples hide the line. Remember that."],
+"morning": ["Too bright out for an owl, if you ask me... still, good morning.", "Hoo. Early air by the terrace pond is calm and crisp.", "Check the notice board in Perch Plaza if you want honest coin."],
+"afternoon": ["Steady work beats rushing. Your uncle knew that well.", "Seen any big carp up in the waterfall pond lately?", "Don't chop the fruit trees — only leaf trees yield good timber."],
+"evening": ["Now this is my kind of hour. Cool air, long shadows.", "Dusk is when the interesting critters wake up on the trunks.", "Rest in your nest-bed when you're tired. No sense pushing till midnight."],
+"spring": ["Spring air's mild. Good season to learn your hoe and watering can.", "Hoo. Even I admit the blossoms look alright.", "Rocks reset every Monday if you're hunting stone."],
+"summer": ["Hot afternoons call for shade under the terrace cliffs.", "Beans keep regrowing once mature — smart crop.", "Beetles cling to tree bark once the sun dips."],
+"fall": ["Autumn's the finest season. Crisp winds and hearty pumpkins.", "Mushrooms pop up all across the grass this time of year.", "Hoo. The ochre hills suit an owl's plumage."],
+"winter": ["Quiet snow, dark sky, warm hearth. Can't complain.", "Nothing grows in frozen soil, so try fishing and foraging.", "Night eels prowl the dark sea after seven."],
+"generic": ["Hoo. You're settling in faster than I expected.", "Use the shipping crate if Gully's stall is closed — pays full price at dawn.", "Take your time. Nobody's keeping score on Bird Island."],
+"gift_liked": ["Hoo! Now that is a fine gift. Much obliged."],
+"gift_neutral": ["Appreciate the gesture, puffin."],
+"gift_disliked": ["Hmph. Not fond of sweet berries, myself."],
+}

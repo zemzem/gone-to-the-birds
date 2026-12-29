@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="NpcDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/npc_def.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+id = "mom"
+display_name = "Mom"
+species = "Puffin"
+art_key = "npc_mom"
+primary_colour = Color(0.188, 0.204, 0.251, 1)
+accent_colour = Color(0.961, 0.949, 0.933, 1)
+beak_colour = Color(0.91, 0.392, 0.173, 1)
+roof_colour = Color(0.545, 0.569, 0.612, 1)
+personality = "warm"
+likes = PackedStringArray()
+dislikes = PackedStringArray()
+persona_prompt = "A warm, encouraging puffin mother living in a sunny city high-rise who cheers her child on as they start life on Bird Island."
+dialogue = {
+"first_meet": ["Good morning, sweetie! Catch the tailwinds down at the waterfront dock."],
+"generic": ["The city is quiet on Sundays — perfect flying weather.", "Your uncle always said Bird Island had the best sea breeze.", "Write home when you settle into the nest!"],
+}
