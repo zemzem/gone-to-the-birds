@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/task_def.gd" id="1_tdef"]
+
+[resource]
+script = ExtResource("1_tdef")
+id = "tut_01_city"
+title = "Take the elevator to the city"
+description = "Ride the apartment elevator down to the street."
+source = "tutorial"
+event = "area_changed"
+target_id = "city_exterior"
+required = 1
+reward_coins = 0
+order_index = 1

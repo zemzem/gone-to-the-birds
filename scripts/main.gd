@@ -13,6 +13,8 @@ const BIRD_ISLAND_SCENE: String = "res://scenes/bird_island.tscn"
 @onready var _inventory_panel: Control = $UI/InventoryPanel
 @onready var _chest_panel: Control = $UI/ChestPanel
 @onready var _crate_panel: Control = $UI/CratePanel
+@onready var _board_panel: Control = $UI/BoardPanel
+@onready var _journal_panel: Control = $UI/JournalPanel
 @onready var _morning_summary: Control = $UI/MorningSummary
 @onready var _fade_rect: ColorRect = $Fade/FadeRect
 
@@ -33,6 +35,8 @@ func _ready() -> void:
 	_inventory_panel.connect("closed", _on_modal_closed)
 	_chest_panel.connect("closed", _on_modal_closed)
 	_crate_panel.connect("closed", _on_modal_closed)
+	_board_panel.connect("closed", _on_modal_closed)
+	_journal_panel.connect("closed", _on_modal_closed)
 	_morning_summary.connect("closed", _on_modal_closed)
 	_dialogue_box.connect("dialogue_finished", _sync_sim_pause)
 	Game.area_transition_requested.connect(_on_area_transition_requested)
@@ -49,6 +53,10 @@ func _on_open_modal_requested(modal_name: String) -> void:
 			open_modal(_chest_panel)
 		"crate":
 			open_modal(_crate_panel)
+		"board":
+			open_modal(_board_panel)
+		"journal":
+			open_modal(_journal_panel)
 		"inventory":
 			open_modal(_inventory_panel)
 
@@ -63,6 +71,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			close_active_modal()
 		elif _active_modal == null:
 			open_modal(_inventory_panel)
+		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("journal"):
+		if _active_modal == _journal_panel:
+			close_active_modal()
+		elif _active_modal == null:
+			open_modal(_journal_panel)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause") and _active_modal != null:
 		close_active_modal()

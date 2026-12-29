@@ -70,6 +70,8 @@ signal request_completed(npc_id: String)
 signal task_updated(id: String)
 @warning_ignore("unused_signal")
 signal task_completed(id: String)
+@warning_ignore("unused_signal")
+signal rested
 
 @warning_ignore("unused_signal")
 signal debug_overlay_toggled(enabled: bool)

@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="TaskDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/task_def.gd" id="1_tdef"]
+
+[resource]
+script = ExtResource("1_tdef")
+id = "tut_06_farm"
+title = "Till, plant & water a seed"
+description = "Use Hoe, Turnip Seeds, and Watering Can in the garden."
+source = "tutorial"
+event = "crop_watered"
+target_id = ""
+required = 1
+reward_coins = 30
+order_index = 6
