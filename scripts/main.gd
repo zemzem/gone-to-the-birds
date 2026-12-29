@@ -1,9 +1,9 @@
 extends Node
 ## Main scene root following Section 20 hierarchy: AreaRoot, UI, Fade.
-## Manages active area transitions, HUD widgets, and exclusive modal panels.
+## Boots to Title Screen, manages transitions with 0.3 s black fade, HUD, and exclusive modals.
 
 const DebugWorldDrawScript = preload("res://scripts/util/debug_world_draw.gd")
-const P0_TEST_SHEET_SCENE: String = "res://scenes/p0_test_sheet.tscn"
+const TITLE_SCENE: String = "res://scenes/title.tscn"
 const CITY_APARTMENT_SCENE: String = "res://scenes/city_apartment.tscn"
 const BIRD_ISLAND_SCENE: String = "res://scenes/bird_island.tscn"
 
@@ -11,6 +11,7 @@ const BIRD_ISLAND_SCENE: String = "res://scenes/bird_island.tscn"
 @onready var _debug_overlay: Control = $UI/DebugOverlay
 @onready var _dialogue_box: Control = $UI/DialogueBox
 @onready var _inventory_panel: Control = $UI/InventoryPanel
+@onready var _morning_summary: Control = $UI/MorningSummary
 @onready var _fade_rect: ColorRect = $Fade/FadeRect
 
 var _active_area: Node = null
@@ -28,22 +29,24 @@ func _ready() -> void:
 	_debug_overlay.call("bind_world_drawer", _debug_world_draw)
 
 	_inventory_panel.connect("closed", _on_modal_closed)
+	_morning_summary.connect("closed", _on_modal_closed)
+	_dialogue_box.connect("dialogue_finished", _sync_sim_pause)
 	Game.area_transition_requested.connect(_on_area_transition_requested)
 	Game.dialogue_requested.connect(_on_dialogue_requested)
+	GameClock.morning_summary_requested.connect(_on_morning_summary_requested)
 
-	if GameClock.intro_completed:
-		load_area(BIRD_ISLAND_SCENE, "bird_island")
-	else:
-		load_area(CITY_APARTMENT_SCENE, "city_apartment")
+	load_area(TITLE_SCENE, "title")
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if Game.is_transitioning or bool(_dialogue_box.call("is_active")):
 		return
+	if Game.current_area_id in ["title", "flight_cutscene"]:
+		return
 	if event.is_action_pressed("inventory"):
 		if _active_modal == _inventory_panel:
 			close_active_modal()
-		elif _active_modal == null and Game.current_area_id != "flight_cutscene":
+		elif _active_modal == null:
 			open_modal(_inventory_panel)
 		get_viewport().set_input_as_handled()
 	elif event.is_action_pressed("pause") and _active_modal != null:
@@ -62,6 +65,7 @@ func open_modal(panel: Control) -> void:
 		panel.call("open_panel")
 	else:
 		panel.visible = true
+	_sync_sim_pause()
 
 
 func close_active_modal() -> void:
@@ -74,11 +78,30 @@ func close_active_modal() -> void:
 	else:
 		panel.visible = false
 	_restore_player_from_menu()
+	_sync_sim_pause()
 
 
 func _on_modal_closed() -> void:
 	_active_modal = null
 	_restore_player_from_menu()
+	_sync_sim_pause()
+
+
+func _on_morning_summary_requested(summary: Dictionary) -> void:
+	if Game.current_area_id == "title":
+		return
+	if _active_modal != null:
+		close_active_modal()
+	_active_modal = _morning_summary
+	var p: Player = _find_player()
+	if p != null:
+		p.state = Player.State.IN_MENU
+	_morning_summary.call("open_summary", summary)
+	_sync_sim_pause()
+
+
+func _sync_sim_pause() -> void:
+	GameClock.sim_paused = (_active_modal != null) or bool(_dialogue_box.call("is_active"))
 
 
 func _restore_player_from_menu() -> void:
@@ -143,3 +166,4 @@ func _on_dialogue_requested(
 	player: Player
 ) -> void:
 	_dialogue_box.call("open_dialogue", speaker, lines, choices, player)
+	_sync_sim_pause()

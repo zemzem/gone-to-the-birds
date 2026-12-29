@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
 [ext_resource type="PackedScene" path="res://scenes/ui/debug_overlay.tscn" id="2_debug_ui"]
@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud_hotbar.tscn" id="4_hotbar"]
 [ext_resource type="PackedScene" path="res://scenes/ui/toast_stack.tscn" id="5_toasts"]
 [ext_resource type="PackedScene" path="res://scenes/ui/inventory_panel.tscn" id="6_inv"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud_clock.tscn" id="7_clock"]
+[ext_resource type="PackedScene" path="res://scenes/ui/morning_summary.tscn" id="8_summary"]
 
 [node name="Main" type="Node"]
 script = ExtResource("1_main")
@@ -15,11 +17,15 @@ script = ExtResource("1_main")
 [node name="UI" type="CanvasLayer" parent="."]
 layer = 10
 
+[node name="HudClock" parent="UI" instance=ExtResource("7_clock")]
+
 [node name="HudHotbar" parent="UI" instance=ExtResource("4_hotbar")]
 
 [node name="ToastStack" parent="UI" instance=ExtResource("5_toasts")]
 
 [node name="InventoryPanel" parent="UI" instance=ExtResource("6_inv")]
+
+[node name="MorningSummary" parent="UI" instance=ExtResource("8_summary")]
 
 [node name="DialogueBox" parent="UI" instance=ExtResource("3_dialogue")]
 
