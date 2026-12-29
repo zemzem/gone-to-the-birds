@@ -5,6 +5,7 @@ extends Node2D
 
 const PlayerScene = preload("res://scenes/player.tscn")
 const HouseScene = preload("res://scenes/house.tscn")
+const NpcScene = preload("res://scenes/npc.tscn")
 const SimpleInteractableScript = preload("res://scripts/entities/simple_interactable.gd")
 const ObliquePropScript = preload("res://scripts/entities/oblique_prop.gd")
 const GroundItemScene = preload("res://scenes/ground_item.tscn")
@@ -69,6 +70,16 @@ func build_island(world_seed: int) -> void:
 	var scatter_res: Dictionary = IslandScatter.populate(grid, entities_root, grid.seed_used)
 	trees_by_id = scatter_res["trees"] as Dictionary
 	rocks_by_id = scatter_res["rocks"] as Dictionary
+	_spawn_villagers()
+
+
+func _spawn_villagers() -> void:
+	for i: int in range(mini(grid.chosen_lots.size(), VILLAGER_OWNERS.size())):
+		var lot: Vector2i = grid.chosen_lots[i]
+		var doorstep := Vector2i(lot.x + 2, lot.y + Config.ISLAND_VILLAGER_LOT_SIZE.y)
+		var npc: NpcEntity = NpcScene.instantiate() as NpcEntity
+		entities_root.add_child(npc)
+		npc.setup(VILLAGER_OWNERS[i], doorstep, grid, false)
 
 
 func spawn_player(tile: Vector2i, facing_dir: String = "up") -> Player:

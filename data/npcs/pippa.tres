@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="NpcDef" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/resources/npc_def.gd" id="1_npc"]
+
+[resource]
+script = ExtResource("1_npc")
+id = "pippa"
+display_name = "Pippa"
+species = "Robin"
+art_key = "npc_pippa"
+primary_colour = Color(0.486, 0.357, 0.278, 1)
+accent_colour = Color(0.91, 0.42, 0.329, 1)
+beak_colour = Color(0.902, 0.663, 0.235, 1)
+roof_colour = Color(0.82, 0.329, 0.278, 1)
+personality = "cheerful"
+likes = PackedStringArray("cherry", "spiral_shell")
+dislikes = PackedStringArray("stone")
+persona_prompt = "An energetic, cheerful robin who loves morning songs, bright spring cherries, and collecting spiral shells along Bird Island's beach."
+dialogue = {
+"first_meet": ["Tweet-tweet! You must be the new puffin moving into Uncle's Nest! I'm Pippa!", "Welcome to Bird Island! Come say hi anytime — I love trading island finds."],
+"rain": ["Pitter-patter! Rain makes my feathers puff up, so I'm staying near my porch.", "At least the coastal garden waters itself on rainy days!", "I bet the fish are biting fast out by the beach right now."],
+"morning": ["Nothing beats an early worm — or a crisp spring cherry!", "Morning! Have you checked the south beach for fresh shells today?", "The breeze up on the terrace smells wonderful this morning."],
+"afternoon": ["Perch Plaza is my favorite spot to people-watch — well, bird-watch!", "I tried balancing on the birdbath rim earlier and nearly splashed in.", "Have you chatted with Bram and Lumi yet? We're a tiny flock here!"],
+"evening": ["Golden hour makes the whole cliff face glow orange!", "Time to fluff up my feathers before dusk rolls in.", "See how the house windows light up at six? So cozy!"],
+"spring": ["Spring blossoms look like tiny pink clouds in the treetops!", "Turnips sprout fast if you water them every morning.", "I spotted a meadow butterfly dancing near the flowers today!"],
+"summer": ["Summer sun is bright! Don't forget to snack if your energy runs low.", "Warm evenings bring fireflies down near the shoreline.", "Peaches on the upper terrace smell amazing right now!"],
+"fall": ["All the orange and red leaves make the island feel like a painting!", "Pumpkins take patience, but Gully pays a tidy sum for them.", "Hear the crickets chirping in the grass tonight?"],
+"winter": ["Brrr! Good thing we birds wear built-in down coats!", "Winter citrus keeps my beak bright even in the snow.", "Watch near lit windows at night — snow moths love the glow!"],
+"generic": ["Every tree on this island hides a little surprise if you give it a shake!", "Bird Island may be small, but there's always something neat to spot.", "Your puffin stripes are so sharp! Very coastal-chic."],
+"gift_liked": ["Oh!! I adore this! Thank you so much, friend!"],
+"gift_neutral": ["For me? How thoughtful of you!"],
+"gift_disliked": ["Oh... a bit heavy for my nest, haha. Thanks anyway!"],
+}
