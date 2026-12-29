@@ -1,0 +1,86 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id="1_title"]
+
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_title")
+
+[node name="Sky" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.290196, 0.52549, 0.772549, 1)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Center"]
+custom_minimum_size = Vector2(210, 0)
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Center/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="VBox" type="VBoxContainer" parent="Center/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="HeaderRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="Emblem" type="TextureRect" parent="Center/Panel/Margin/VBox/HeaderRow"]
+custom_minimum_size = Vector2(16, 24)
+layout_mode = 2
+texture_filter = 1
+stretch_mode = 5
+
+[node name="Title" type="Label" parent="Center/Panel/Margin/VBox/HeaderRow"]
+layout_mode = 2
+text = "Gone to the Birds"
+
+[node name="ContinueBtn" type="Button" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Continue"
+
+[node name="SeedRow" type="HBoxContainer" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="SeedLbl" type="Label" parent="Center/Panel/Margin/VBox/SeedRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.227451, 0.164706, 0.094118, 1)
+theme_override_font_sizes/font_size = 7
+text = "Seed (optional):"
+
+[node name="SeedInput" type="LineEdit" parent="Center/Panel/Margin/VBox/SeedRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "random"
+
+[node name="NewGameBtn" type="Button" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "New Game"
+
+[node name="QuitBtn" type="Button" parent="Center/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Quit"
