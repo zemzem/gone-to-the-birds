@@ -20,6 +20,7 @@ const VILLAGER_HOUSE_KEYS: Array[String] = ["house_pippa", "house_bram", "house_
 
 var grid: WorldGrid = null
 var player: Player = null
+var farm_manager: FarmManager = null
 var trees_by_id: Dictionary = {}
 var rocks_by_id: Dictionary = {}
 var _tile_coords: Dictionary = {}
@@ -30,10 +31,16 @@ func _ready() -> void:
 	add_to_group("saveable_area")
 	Game.set_area_id("bird_island")
 	EventBus.season_changed.connect(_on_season_changed)
+	EventBus.weather_changed.connect(_on_weather_changed)
 	EventBus.rollover_triggered.connect(_on_rollover_triggered)
 	Inventory.drop_requested.connect(_on_inventory_drop_requested)
 
+	farm_manager = FarmManager.new()
+	farm_manager.name = "FarmManager"
+	add_child(farm_manager)
+
 	build_island(Game.world_seed)
+	farm_manager.bind(grid, overlay_layer, entities_root, _tile_coords)
 	_apply_saved_island_state()
 
 	var spawn_tile: Vector2i = Game.pending_spawn_tile
@@ -96,102 +103,15 @@ func spawn_ground_item(
 
 
 func export_area_state() -> Dictionary:
-	var trees_out: Dictionary = {}
-	for tid: String in trees_by_id.keys():
-		var tree: TreeEntity = trees_by_id[tid] as TreeEntity
-		if tree != null and is_instance_valid(tree):
-			trees_out[tid] = tree.serialize_state()
-
-	var rocks_out: Dictionary = {}
-	for rid: String in rocks_by_id.keys():
-		var rock: RockEntity = rocks_by_id[rid] as RockEntity
-		if rock != null and is_instance_valid(rock):
-			rocks_out[rid] = {"broken": rock.is_broken, "hp": rock.hp}
-
-	var ground_out: Array[Dictionary] = []
-	for gi: Node in get_tree().get_nodes_in_group("ground_item"):
-		if gi.has_method("serialize_state"):
-			ground_out.append(gi.call("serialize_state") as Dictionary)
-
-	var lots_out: Array = []
-	if grid != null:
-		for lot: Vector2i in grid.chosen_lots:
-			lots_out.append([lot.x, lot.y])
-
-	var state: Dictionary = SaveManager.island_state.duplicate(true)
-	state["trees"] = trees_out
-	state["rocks"] = rocks_out
-	state["ground_items"] = ground_out
-	state["chosen_lots"] = lots_out
-	return state
+	return IslandStateSync.export_state(self)
 
 
 func _apply_saved_island_state() -> void:
-	var state: Dictionary = SaveManager.island_state
-	var trees_in: Dictionary = state.get("trees", {}) as Dictionary
-	for tid: String in trees_in.keys():
-		if trees_by_id.has(tid):
-			(trees_by_id[tid] as TreeEntity).apply_state(trees_in[tid] as Dictionary)
-
-	var rocks_in: Dictionary = state.get("rocks", {}) as Dictionary
-	for rid: String in rocks_in.keys():
-		if rocks_by_id.has(rid):
-			var rd: Dictionary = rocks_in[rid] as Dictionary
-			var rock: RockEntity = rocks_by_id[rid] as RockEntity
-			rock.hp = int(rd.get("hp", Config.ROCK_HITS))
-			rock.set_broken(bool(rd.get("broken", false)))
-
-	var gi_in: Array = state.get("ground_items", []) as Array
-	for entry: Variant in gi_in:
-		if entry is Dictionary:
-			var d: Dictionary = entry as Dictionary
-			var p_arr: Array = d.get("pos", []) as Array
-			if p_arr.size() == 2:
-				var pos := Vector2(float(p_arr[0]), float(p_arr[1]))
-				spawn_ground_item(
-					String(d.get("item_id", "")),
-					int(d.get("count", 1)),
-					pos,
-					pos,
-					int(d.get("coin_amount", 0)),
-					bool(d.get("is_forage", false))
-				)
+	IslandStateSync.apply_state(self)
 
 
 func _on_rollover_triggered(days_elapsed: int) -> void:
-	# Clear old ground items & uncollected forage
-	for gi: Node in get_tree().get_nodes_in_group("ground_item"):
-		gi.queue_free()
-
-	# Regrow fruit & chopped trees + reset daily tree rolls
-	for tid: String in trees_by_id.keys():
-		var tree: TreeEntity = trees_by_id[tid] as TreeEntity
-		if tree == null or not is_instance_valid(tree):
-			continue
-		tree.rolled_today = false
-		if tree.is_fruit:
-			tree.fruit_count = mini(Config.TREE_MAX_FRUIT, tree.fruit_count + days_elapsed)
-		elif tree.is_removed:
-			tree.regrow_days = maxi(0, tree.regrow_days - days_elapsed)
-			if tree.regrow_days <= 0:
-				tree.is_removed = false
-				tree.is_stump = false
-				tree.hp = Config.TREE_LEAF_HITS
-		tree.refresh_visual()
-
-	# Top up rocks on Mondays
-	var weekday: String = String(GameClock.get_date_dict()["weekday"])
-	if weekday == "Monday":
-		for rid: String in rocks_by_id.keys():
-			var rock: RockEntity = rocks_by_id[rid] as RockEntity
-			if rock != null and rock.is_broken:
-				rock.hp = Config.ROCK_HITS
-				rock.set_broken(false)
-
-	# Restore player energy
-	if player != null and is_instance_valid(player):
-		player.set_energy(Config.MAX_ENERGY)
-	SaveManager.saved_player_energy = Config.MAX_ENERGY
+	IslandStateSync.apply_rollover(self, days_elapsed)
 
 
 func _populate_landmarks() -> void:
@@ -275,8 +195,16 @@ func _spawn_oblique(key: String, tile: Vector2i, variant: String, solid: bool, f
 	return prop
 
 
+func _on_weather_changed(kind: String) -> void:
+	if farm_manager != null:
+		farm_manager.on_weather_changed(kind)
+
+
 func _on_season_changed(season: String) -> void:
 	_apply_tileset(season)
+	if farm_manager != null:
+		farm_manager.update_tile_coords(_tile_coords)
+		farm_manager.on_season_changed(season)
 
 
 func _apply_tileset(season: String) -> void:
